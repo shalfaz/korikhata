@@ -4,7 +4,7 @@ import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Building2, Loader2, Lock, Shield, User } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -50,8 +50,8 @@ function LoginForm() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-[#0A192F]">
-          {mode === "platform" ? "Platform Admin Sign-In" : "Organization Sign-In"}
+        <h2 className="text-xl font-semibold tracking-tight text-[#0F2544]">
+          {mode === "platform" ? "Platform Admin Sign-In" : "Sign in"}
         </h2>
         <p className="mt-1 text-xs text-slate-500">
           {mode === "platform"
@@ -73,14 +73,13 @@ function LoginForm() {
               Company Code
             </label>
             <div className="relative">
-              <Building2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 required
                 value={companyCode}
                 onChange={(e) => setCompanyCode(e.target.value.toUpperCase())}
-                placeholder="e.g., SHILPALAY or LOOKLIFY"
-                className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm font-medium uppercase tracking-wide text-slate-900 placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15"
+                placeholder="Company Code"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm font-medium uppercase tracking-wide text-slate-900 placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 outline-none transition focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/15"
               />
             </div>
           </div>
@@ -91,19 +90,14 @@ function LoginForm() {
             {mode === "platform" ? "Admin Email" : "Employee ID or Email"}
           </label>
           <div className="relative">
-            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               required
               autoComplete="username"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder={
-                mode === "platform"
-                  ? "admin@korikhata.com"
-                  : "SHL-DHK-01 or name@company.com"
-              }
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15"
+              placeholder="Employee ID or Email"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/15"
             />
           </div>
         </div>
@@ -113,15 +107,14 @@ function LoginForm() {
             Password
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="password"
               required
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15"
+              placeholder="Password"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/15"
             />
           </div>
         </div>
@@ -135,10 +128,10 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#0369A1] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F2544] py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#10B981] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          {mode === "platform" ? "Open Platform Portal" : "Sign in"}
+          Sign in
         </button>
       </form>
 
@@ -149,15 +142,14 @@ function LoginForm() {
             setMode(mode === "company" ? "platform" : "company");
             setError(null);
           }}
-          className="inline-flex items-center gap-1.5 font-medium text-slate-500 transition hover:text-[#0A192F]"
+          className="font-medium text-slate-500 transition hover:text-[#0F2544]"
         >
-          <Shield className="h-3.5 w-3.5 text-[#0284C7]" />
           {mode === "company" ? "Platform Admin login" : "Back to Company login"}
         </button>
 
         <Link
           href="/register"
-          className="font-medium text-[#0284C7] hover:underline"
+          className="font-medium text-[#0F2544] transition hover:text-[#10B981] hover:underline"
         >
           Onboard company
         </Link>

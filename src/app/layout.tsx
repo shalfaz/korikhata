@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "KoriKhata (কড়িখাতা) — Simple Business Ledger & Cashflow",
   description:
     "Ultra-simple multi-tenant financial ledger for business owners. Track daily income, expenses, dues (বাকি খাতা), receipts, and real-time profit & loss without an accountant.",
+  icons: {
+    icon: "/logo/Korikhata_favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -15,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-screen bg-white text-slate-900 antialiased">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
