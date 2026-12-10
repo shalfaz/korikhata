@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description:
     "Ultra-simple multi-tenant financial ledger for business owners. Track daily income, expenses, dues (বাকি খাতা), receipts, and real-time profit & loss without an accountant.",
   icons: {
-    icon: "/logo/Korikhata_favicon.png",
+    icon: "/logo/Korikhata_favicon.jpg?v=2",
+    shortcut: "/logo/Korikhata_favicon.jpg?v=2",
+    apple: "/logo/Korikhata_favicon.jpg?v=2",
   },
 };
 
