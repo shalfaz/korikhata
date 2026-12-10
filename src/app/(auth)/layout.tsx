@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             width={300}
             height={76}
             priority
-            className="mb-8 h-auto w-64 object-contain"
+            className="mb-5 h-auto w-48 object-contain"
           />
           <h1 className="max-w-lg text-3xl font-bold tracking-tight text-[#0F2544]">
             Clear daily accounts,{" "}
@@ -24,14 +24,14 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </p>
       </section>
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-10 sm:px-10 lg:min-h-screen lg:px-12">
+      <main className="flex flex-1 flex-col items-center justify-center gap-0 px-6 py-6 sm:px-10 sm:py-10 lg:min-h-screen lg:gap-8 lg:px-12">
         <Image
           src="/logo/Korikhata_logo.png"
           alt="KoriKhata"
           width={220}
           height={56}
           priority
-          className="h-auto w-52 object-contain lg:hidden"
+          className="mb-6 h-auto w-36 object-contain lg:hidden"
         />
         <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           {children}
